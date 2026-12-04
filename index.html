@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Los abogados </title>
+    <title>Los abogados</title>
     <!-- Google Fonts: Anton (Títulos), Roboto Mono (Cuerpo técnico), Alegreya Sans (Subtítulos y Botones) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Anton&family=Roboto+Mono:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Anton&family=Roboto+Mono:ital,wght@0,300;0,400;0,600;1,400&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="ambiente-planta1">
@@ -18,6 +18,7 @@
     <audio id="audio-intro" src="audio/musica-intro.mp3" loop preload="auto"></audio>
     <audio id="audio-planta1" preload="auto"></audio>
     <audio id="audio-planta2" preload="auto"></audio>
+    <audio id="audio-meta" src="audio/musica-meta.mp3" loop preload="auto"></audio>
 
     <!-- =====================================================================
          1. CONTENEDOR DE INTRODUCCIÓN (VIDEO DE FONDO + PANTALLAS 1 Y 2)
@@ -30,8 +31,8 @@
 
         <!-- Líneas de encuadre arquitectónico de portada (Estética plano real, no caja IA) -->
         <div class="lineas-portada-arquitectura">
-            <span class="cota-portada sup-izq">PLANO DE PLANTA // ESC. 1:100</span>
-            <span class="cota-portada sup-der">TURNO NOCTURNO</span>
+            <span class="cota-portada sup-izq">LEVANTAMIENTO // ESC. 1:100</span>
+            <span class="cota-portada sup-der">PAÍSES BAJOS — TURNO NOCTURNO</span>
             <span class="cota-portada inf-izq">REF. ARCHIVO: EXP-ASEO</span>
         </div>
 
@@ -73,8 +74,8 @@
                 </div>
 
                 <div class="scroll-contexto">
-                    <p>Trabajas como aseador(a) en un buffet de abogados. Tu turno empieza cuando el de ellos termina. <span class="frase-destacada">Debes limpiar todas las oficinas</span>. No sabes quiénes son, qué les gusta, cómo son sus vidas, quién es respetado y a quién se mira con desdén, pero lo intuyes a través de sus objetos, de esos mundos que se crean en los reductos de la cotidianidad laboral que no presencias. Sí, tu labor es levantar el polvo, aspirar alfombras, recoger la basura, retirar las telarañas, pero no puedes evitar la curiosidad, proyectar sus cuerpos en los muebles tan prestos a recibirlos. <span class="frase-destacada">Piensas en ellos como personajes de una obra</span> que sucede en ese otro idioma, incomprensible para ti. Tienes claro que tus ficciones son solo eso, mecanismos contra el aburrimiento, pero no dudas de que alguna verdad albergan.</p>
-                    <p>El buffet es gigante. De donde vienes, esta labor le correspondería a una multitud de aseadores(as). Acá, eres solo tú. Pronto entiendes que se trata más de que parezca limpio, de que lo esté. <span class="frase-destacada">Tienes dos horas para terminar</span>. Si te pasas, es tu rollo; en cualquier caso, solo te pagan dos horas. Punto. Para realizar el cobro, <span class="frase-destacada">debes recoger 5 cromos</span>, y obtienes un cromo luego de limpiar varias zonas.</p>
+                    <p>Trabajas como aseador(a) en un bufete de abogados. Tu turno empieza cuando el de ellos termina. No sabes quiénes son, pero lo intuyes a través de los objetos de la cotidianidad que no presencias. Tienes, además, un talento sin utilidad para proyectar sus cuerpos en los muebles y escuchar sus voces en los pasillos. Son como <span class="frase-destacada">personajes de una obra de teatro</span> que sucede en medio de tu resistencia contra la monotonía.</p>
+                    <p>El bufete es gigante. De donde vienes, los oficios del aseo le corresponden a ejércitos de empleados(as); pero acá eres solo tú. <span class="frase-destacada">Tienes dos horas para terminar</span>. Si te pasas, es tu rollo; el pago es el mismo. Para realizar el cobro <span class="frase-destacada">debes obtener 5 cromos</span>, uno por cada sector del edificio.</p>
                     <p class="pregunta-contexto">¿Estás listo(a)?</p>
                 </div>
 
@@ -117,7 +118,7 @@
                     <span id="estado-tarifa" class="badge-tarifa">TARIFA ACTIVA</span>
                 </div>
                 <div class="reloj-principal" id="reloj-turno">00:00:00</div>
-                <div class="subtexto-reloj">Límite remunerado: 02:00:00 hrs</div>
+                <div class="subtexto-reloj costura-oculta" onclick="abrirPasadizo('B')" title="Nota de obra B">Límite remunerado: 02:00:00 hrs</div>
                 <div class="barra-tiempo-fondo">
                     <div class="barra-tiempo-progreso" id="barra-tiempo"></div>
                 </div>
@@ -162,7 +163,7 @@
                 <button class="btn-musica" id="btn-toggle-musica" onclick="toggleMusica()">
                     🔊 MÚSICA: ENCENDIDA
                 </button>
-                <div id="info-pista-actual" class="subtexto-pista">Pista activa: Planta 1</div>
+                <div id="info-pista-actual" class="subtexto-pista costura-oculta" onclick="abrirPasadizo('C')" title="Nota de obra C">Pista activa: Planta 1</div>
             </div>
 
             <!-- E) Pulso de la noche + Botón Reiniciar Turno -->
@@ -198,7 +199,7 @@
 
             <div class="leyenda-plano">
                 <span><i class="cuadro-leyenda pendiente"></i> Pendiente de aseo</span>
-                <span><i class="cuadro-leyenda limpio"></i> Espacio limpio ✓</span>
+                <span><i class="cuadro-leyenda limpio"></i> Espacio ya parece limpio ✓</span>
             </div>
 
             <!-- LIENZO SVG DEL PLANO CON TEXTOS ESCALADOS PARA LECTURA CLARA EN MÓVIL -->
@@ -214,9 +215,9 @@
                     <rect class="trazo-fino" x="28" y="28" width="844" height="1464" />
 
                     <line class="trazo-cota" x1="70" y1="80" x2="70" y2="1320" />
-                    <text class="txt-cota" x="55" y="700" transform="rotate(-90 55 700)">PROFUNDIDAD CASA: 38.50 m</text>
+                    <text class="txt-cota costura-oculta" x="55" y="700" transform="rotate(-90 55 700)" onclick="abrirPasadizo('D')">PROFUNDIDAD CASA NEERLANDESA: 38.50 m</text>
                     <line class="trazo-cota" x1="110" y1="55" x2="790" y2="55" />
-                    <text class="txt-cota" x="450" y="47">FRENTE DE FACHADA: 14.20 m</text>
+                    <text class="txt-cota costura-oculta" x="450" y="47" onclick="abrirPasadizo('A')">FRENTE DE FACHADA: 14.20 m</text>
 
                     <rect class="muro-ext" x="110" y="80" width="680" height="1240" />
                     <rect class="trazo-fino" x="104" y="74" width="692" height="1252" />
@@ -444,12 +445,14 @@
                         <rect class="muro-int" x="0" y="0" width="680" height="110" />
                         <line class="trazo-fino" x1="380" y1="0" x2="380" y2="110" />
                         <line class="trazo-fino" x1="540" y1="0" x2="540" y2="110" />
+                        <g class="costura-oculta" onclick="abrirPasadizo('E')">
                         <circle class="trazo-fino" cx="55" cy="55" r="26" />
                         <polygon points="55,22 48,60 55,52 62,60" fill="#e8f1f5" />
                         <text class="txt-cota" x="55" y="18">N</text>
-                        <text class="txt-titulo" x="235" y="45" style="font-size:16px;">LOS ABOGADOS</text>
-                        <text class="txt-sub" x="235" y="70">LEVANTAMIENTO PLANO DE PLANTA</text>
-                        <text class="txt-cota" x="235" y="92">ESCALA 1:100 // PAÍSES BAJOS</text>
+                    </g>
+                        <text class="txt-titulo" x="235" y="45" style="font-size:16px;">LOS ABOGADOS — OBSERVACIONES DEL ASEO</text>
+                        <text class="txt-sub" x="235" y="70">Arquitectura narrativa</text>
+                        <text class="txt-cota costura-oculta" x="235" y="92" onclick="abrirPasadizo('F')">ESCALA 1:100</text>
                         <text class="txt-sub" x="460" y="38">NIVEL ACTIVO:</text>
                         <text class="txt-titulo" id="rotulo-planta" x="460" y="70" style="font-size:18px;">PLANTA 01</text>
                         <text class="txt-sub" x="610" y="38">PLANO NO.</text>
@@ -576,7 +579,38 @@
             </p>
         </div>
     </section>
+<!-- =====================================================================
+         7. POP-UP DE METARRELATO (ESTÉTICA DE CONSOLA / CÓDIGO)
+         ===================================================================== -->
+    <div id="modal-meta" class="modal-backdrop">
+        <div class="caja-meta-terminal">
+            <div class="barra-terminal">
+                <div class="botones-ventana-terminal">
+                    <span class="dot-rojo"></span>
+                    <span class="dot-amarillo"></span>
+                    <span class="dot-verde"></span>
+                </div>
+                <span id="meta-ruta-archivo" class="ruta-terminal">~/los-abogados/notas-de-obra.log</span>
+                <button class="btn-cerrar-terminal" onclick="cerrarModalMeta()">[ESC] ×</button>
+            </div>
 
+            <div class="cuerpo-terminal">
+                <div class="encabezado-meta">
+                    <span id="meta-codigo" class="tag-meta">PASADIZO // --</span>
+                    <h3 id="meta-titulo" class="titulo-meta">TÍTULO DEL FRAGMENTO</h3>
+                </div>
+
+                <!-- Diálogo Usuario (Rojo) vs IA (Verde) -->
+                <div id="meta-dialogo" class="dialogo-terminal"></div>
+
+                <!-- Recuadro de código fuente -->
+                <div class="bloque-codigo-meta">
+                    <div class="etiqueta-codigo-meta">FRAGMENTO DE CÓDIGO ASOCIADO</div>
+                    <pre><code id="meta-codigo-fuente"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
