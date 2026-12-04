@@ -778,12 +778,12 @@ svg {
     background: var(--bp-bg-1);
     border: 2px solid var(--bp-line);
     box-shadow: 10px 10px 0px rgba(0,0,0,0.65);
-    width: 100%;
-    max-width: 980px;
-    height: 86vh;
-    max-height: 660px;
+    width: 94vw;
+    max-width: 1260px;
+    height: 88vh;
+    max-height: 780px;
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1fr 1.35fr;
     position: relative;
 }
 
@@ -869,7 +869,7 @@ svg {
 }
 
 .modal-lectura {
-    padding: 18px;
+    padding: 24px 30px;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -911,6 +911,38 @@ svg {
     margin-bottom: 16px;
     text-align: justify;
     white-space: pre-wrap;
+}
+
+/* Alineaciones personalizadas para diálogos y párrafos literarios */
+#modal-texto {
+    font-family: var(--font-cuerpo);
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.cuerpo-literario-scroll p.txt-just {
+    text-align: justify;
+}
+
+.cuerpo-literario-scroll p.txt-izq {
+    text-align: left;
+    padding-right: 16%;
+    margin-bottom: 10px;
+}
+
+.cuerpo-literario-scroll p.txt-der {
+    text-align: right;
+    padding-left: 16%;
+    margin-bottom: 10px;
+}
+.dialogo-sangria {
+    margin: 14px 0 18px 28px;
+}
+
+.dialogo-sangria p {
+    text-align: left !important;
+    margin-bottom: 6px !important;
 }
 
 .bloque-verificacion {
@@ -1160,4 +1192,287 @@ svg {
     font-size: 13px;
     color: var(--bp-clean);
     display: none;
+}
+/* ==========================================================================
+   6. CAPA DE METARRELATO (COSTURAS OCULTAS Y POP-UP DE CONSOLA)
+   ========================================================================== */
+.btn-revelar-meta {
+    margin-left: auto;
+    background: transparent;
+    border: 1px dashed rgba(232, 241, 245, 0.35);
+    color: var(--bp-dim);
+    font-family: var(--font-cuerpo);
+    font-size: 11px;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-revelar-meta:hover,
+.btn-revelar-meta.activo {
+    border-color: #4ade80;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+}
+
+/* Habilita el clic en textos del SVG que antes tenían pointer-events: none */
+.costura-oculta {
+    pointer-events: all !important;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.costura-oculta:hover {
+    color: #4ade80 !important;
+    fill: #4ade80 !important;
+}
+
+/* Cuando el usuario activa [ + NOTAS DE OBRA ], las 6 costuras titilan */
+body.revelar-costuras .costura-oculta {
+    color: #4ade80 !important;
+    fill: #4ade80 !important;
+    animation: pulsoMeta 1.2s infinite alternate;
+}
+
+body.revelar-costuras g.costura-oculta circle,
+body.revelar-costuras g.costura-oculta polygon {
+    stroke: #4ade80 !important;
+    fill: #4ade80 !important;
+}
+
+@keyframes pulsoMeta {
+    0% { opacity: 0.45; }
+    100% { opacity: 1; text-shadow: 0 0 8px rgba(74, 222, 128, 0.8); }
+}
+
+/* Ventana Pop-up estilo Monitor PC Años 80 */
+.caja-meta-terminal {
+    background: #000000;
+    border: 2px solid #4ade80;
+    box-shadow: 0 0 35px rgba(74, 222, 128, 0.18), 0 25px 70px rgba(0, 0, 0, 0.95);
+    width: 94vw;
+    max-width: 1120px;
+    height: 88vh;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+}
+
+.barra-terminal {
+    background: #000000;
+    border-bottom: 2px solid #4ade80;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Ocultamos los círculos modernos estilo Mac para una barra 100% retro */
+.botones-ventana-terminal {
+    display: none;
+}
+
+.ruta-terminal {
+    font-size: 20px;
+    color: #4ade80;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.btn-cerrar-terminal {
+    background: #000000;
+    border: 1px solid #4ade80;
+    color: #4ade80;
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    padding: 2px 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.btn-cerrar-terminal:hover {
+    background: #4ade80;
+    color: #000000;
+}
+
+.cuerpo-terminal {
+    background: #000000;
+    padding: 28px 34px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+}
+
+.encabezado-meta {
+    border-bottom: 1px dashed #22c55e;
+    padding-bottom: 12px;
+}
+
+.tag-meta {
+    font-size: 18px;
+    color: #86efac;
+    letter-spacing: 2px;
+}
+
+.titulo-meta {
+    font-family: 'VT323', monospace;
+    font-size: 34px;
+    color: #ffffff;
+    margin-top: 2px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Diálogo enfrentado: IA a la izquierda, Usuario a la derecha */
+.dialogo-terminal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.turno-meta {
+    font-size: 22px;
+    line-height: 1.45;
+    max-width: 78%;
+    letter-spacing: 0.5px;
+    white-space: pre-line; /* Respeta todos los Enter que pongas en script.js */
+}
+
+.turno-ia {
+    align-self: flex-start;
+    text-align: left;
+    color: #4ade80;
+    border-left: 3px solid #22c55e;
+    padding-left: 16px;
+}
+
+.turno-usuario {
+    align-self: flex-end;
+    text-align: right;
+    color: #ff6b6b;
+    border-right: 3px solid #ff5f56;
+    padding-right: 16px;
+}
+
+.etiqueta-hablante {
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    margin-right: 8px;
+    text-decoration: underline;
+}
+
+/* Bloque de código fuente sobre negro profundo */
+.bloque-codigo-meta {
+    background: #000000;
+    border: 1px solid #22c55e;
+    padding: 16px 20px;
+    margin-top: auto;
+    overflow-x: auto;
+}
+
+.etiqueta-codigo-meta {
+    font-size: 17px;
+    color: #86efac;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.bloque-codigo-meta pre {
+    margin: 0;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #79c0ff;
+}
+
+/* Ajuste para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    .cuerpo-terminal {
+        padding: 18px;
+    }
+    .turno-meta {
+        max-width: 92%;
+        font-size: 20px;
+    }
+}
+/* ==========================================================================
+   7. EFECTO GLITCH / ERROR FILTRADO EN LOS RELATOS
+   ========================================================================== */
+
+/* Asegura que la terminal siempre aparezca POR ENCIMA del modal de la oficina */
+#modal-meta {
+    z-index: 190 !important;
+}
+
+/* Error filtrado: sutil pero con brillo nebuloso verde fosforescente titilante */
+.glitch-link {
+    display: inline-block;
+    font-family: 'VT323', monospace;
+    font-size: 1.12em;
+    letter-spacing: 0.8px;
+    color: #b8ffaa;
+    background: rgba(57, 255, 20, 0.06);
+    padding: 0 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    animation: brilloNebulosoVerde 2.8s infinite ease-in-out;
+    transition: all 0.2s ease;
+}
+
+.glitch-link:hover {
+    color: #39ff14;
+    background: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 0 14px rgba(57, 255, 20, 0.55), inset 0 0 8px rgba(57, 255, 20, 0.25);
+    text-shadow: 0 0 8px #39ff14, 1px 0 #ff5f56;
+    transform: skewX(-4deg);
+}
+
+@keyframes brilloNebulosoVerde {
+    0%, 100% {
+        color: rgba(184, 255, 170, 0.72);
+        text-shadow: 0 0 4px rgba(57, 255, 20, 0.25), 0 0 10px rgba(57, 255, 20, 0.12);
+        box-shadow: 0 0 6px rgba(57, 255, 20, 0.08);
+    }
+    45% {
+        color: #7dff66;
+        text-shadow: 0 0 7px rgba(57, 255, 20, 0.75), 0 0 18px rgba(57, 255, 20, 0.35);
+        box-shadow: 0 0 12px rgba(57, 255, 20, 0.22);
+    }
+    50% {
+        color: #39ff14;
+        text-shadow: 0 0 10px rgba(57, 255, 20, 0.9), 0 0 22px rgba(57, 255, 20, 0.45);
+        box-shadow: 0 0 16px rgba(57, 255, 20, 0.28);
+    }
+    53% {
+        color: rgba(184, 255, 170, 0.55);
+        text-shadow: 0 0 3px rgba(57, 255, 20, 0.2);
+        box-shadow: 0 0 4px rgba(57, 255, 20, 0.05);
+    }
+    56% {
+        color: #7dff66;
+        text-shadow: 0 0 8px rgba(57, 255, 20, 0.7), 0 0 16px rgba(57, 255, 20, 0.3);
+    }
+}
+
+/* Animación de colapso de pantalla justo antes de abrir la terminal */
+body.pantalla-colapsando {
+    animation: colapsoSistema 0.42s steps(2, end) forwards;
+    overflow: hidden;
+}
+
+@keyframes colapsoSistema {
+    0%   { filter: none; transform: translate(0); }
+    20%  { filter: invert(1) hue-rotate(90deg); transform: translate(-6px, 3px); }
+    40%  { filter: contrast(3) saturate(5); transform: translate(6px, -4px) skewX(4deg); }
+    60%  { filter: invert(1) brightness(0.4); transform: translate(-4px, 2px); }
+    80%  { filter: hue-rotate(180deg) contrast(2); transform: translate(4px, 0); }
+    100% { filter: none; transform: translate(0); }
 }
